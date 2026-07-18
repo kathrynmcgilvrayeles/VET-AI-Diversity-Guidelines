@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VET AI Guidelines: Culture, Language, and Diversity</title>
+    <style>
+        :root {
+            --primary-dark: #1f2a52;
+            --primary-accent: #00bec7;
+            --light-accent-1: #d2f0f0;
+            --muted-grey: #8fa1a6;
+            --light-accent-2: #aed9d9;
+            --danger-red: #d9534f;
+            --danger-light: #fce8e8;
+            --success-green: #2e7d32;
+            --success-light: #e8f5e9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-dark);
+            line-height: 1.5;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f8;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: #ffffff;
+            border: 1px solid var(--muted-grey);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(31, 42, 82, 0.08);
+        }
+
+        .header {
+            background-color: var(--primary-dark);
+            color: var(--light-accent-1);
+            padding: 25px 30px;
+            border-bottom: 5px solid var(--primary-accent);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: var(--primary-accent);
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            margin: 8px 0 0 0;
+            font-size: 16px;
+            color: var(--light-accent-1);
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--light-accent-2);
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--primary-dark);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .callout-primary {
+            background-color: var(--light-accent-1);
+            padding: 18px 25px;
+            border-left: 6px solid var(--primary-accent);
+            border-radius: 0 6px 6px 0;
+            margin: 20px 0;
+        }
+
+        .callout-primary h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            margin-top: 0;
+            padding-left: 0;
+        }
+
+        .action-list {
+            list-style-type: none;
+            margin-bottom: 0;
+        }
+
+        .action-list li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        .action-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-list li::before {
+            content: "→";
+            color: var(--primary-accent);
+            font-weight: bold;
+            font-size: 18px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .action-list li strong {
+            color: var(--primary-dark);
+            display: inline-block;
+            margin-bottom: 3px;
+        }
+
+        .tab-container {
+            margin-top: 25px;
+            border: 1px solid #e0e6e8;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .tab-header {
+            display: flex;
+            background-color: #f8fafb;
+            border-bottom: 1px solid #e0e6e8;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px 15px;
+            background: none;
+            border: none;
+            border-right: 1px solid #e0e6e8;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #5a6b70;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        .tab-button:last-child {
+            border-right: none;
+        }
+
+        .tab-button:hover {
+            background-color: var(--light-accent-1);
+            color: var(--primary-dark);
+        }
+
+        .tab-button.active {
+            background-color: #ffffff;
+            border-bottom: 3px solid var(--primary-accent);
+            color: var(--primary-accent);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 25px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .translation-controls {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .translation-note {
+            font-size: 14px;
+            color: #5a6b70;
+            font-style: italic;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .translate-btn {
+            background-color: #ffffff;
+            border: 1px solid var(--muted-grey);
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--primary-dark);
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .translate-btn:hover {
+            background-color: var(--light-accent-1);
+            border-color: var(--primary-accent);
+        }
+
+        .translate-btn.active {
+            background-color: var(--primary-accent);
+            color: #ffffff;
+            border-color: var(--primary-accent);
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .btn-danger {
+            border: 1px solid var(--danger-red);
+            color: var(--danger-red);
+        }
+        .btn-danger:hover { background-color: var(--danger-light); }
+
+        .btn-success {
+            border: 1px solid var(--success-green);
+            color: var(--success-green);
+        }
+        .btn-success:hover { background-color: var(--success-light); }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(31, 42, 82, 0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease-in-out;
+            backdrop-filter: blur(3px);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            border-left: 8px solid var(--danger-red);
+            padding: 30px;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .modal-content.success {
+            border-left-color: var(--success-green);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--muted-grey);
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-dark);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .tab-button { min-width: 50%; border-bottom: 1px solid #e0e6e8; }
+            .header h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>AI, Cultural Safety, and Inclusive Training Design</h1>
+        <p>Guidelines for designing VET content that respects diversity, language, and Indigenous Data Sovereignty.</p>
+    </div>
+
+    <div class="content">
+        
+        <h2>Designing for a Diverse Learner Cohort</h2>
+        <p>AI models often amplify existing societal biases around gender identity, cultural background, and religious beliefs. If we rely on AI to draft a case study or generate an assessment tool without human oversight, we risk embedding these biases directly into our training and assessment materials.</p>
+        
+        <p>Explore the tabs below to learn how Instructional Designers can actively prompt and review AI outputs to support the diverse needs of VET learners:</p>
+
+        <div class="tab-container">
+            <div class="tab-header">
+                <button class="tab-button active" onclick="openTab(event, 'tab-cald')">CALD & EAL</button>
+                <button class="tab-button" onclick="openTab(event, 'tab-lgbtqia')">LGBTQIA+</button>
+                <button class="tab-button" onclick="openTab(event, 'tab-religious')">Religious Diversity</button>
+                <button class="tab-button" onclick="openTab(event, 'tab-intersectionality')">Intersectionality</button>
+            </div>
+
+            <div id="tab-cald" class="tab-content active">
+                <h3>Culturally and Linguistically Diverse (CALD) & EAL</h3>
+                <p>AI models frequently default to highly idiomatic, complex, or US/UK-centric English. This creates an unnecessary cognitive load for learners who speak English as an Additional Language (EAL) and may impact LLN (Language, Literacy, and Numeracy) requirements.</p>
+                
+                <div class="translation-controls">
+                    <div class="translation-note">💡 AI is excellent for drafting translations, but always verify for VET context, AQF level, and cultural nuance.</div>
+                    <button class="translate-btn active" onclick="translateBox('en', this)">English</button>
+                    <button class="translate-btn" onclick="translateBox('zh', this)">Mandarin</button>
+                    <button class="translate-btn" onclick="translateBox('hi', this)">Hindi</button>
+                    <button class="translate-btn" onclick="translateBox('ar', this)">Arabic</button>
+                </div>
+
+                <div class="callout-primary" id="action-box">
+                    <h4>Design Action Points:</h4>
+                    <ul class="action-list">
+                        <li><strong>Prompt for Plain English:</strong> Explicitly instruct the AI: "Our learners include EAL students. Use Plain English appropriate for AQF Level 3, and avoid idioms, jargon, and slang."</li>
+                        <li><strong>Verify Cultural References:</strong> Remove AI-generated metaphors reliant on specific cultural knowledge (e.g., US sports analogies like "hitting a home run"). Substitute with universal or Australian contexts.</li>
+                        <li><strong>Combat Scenario Bias:</strong> Actively review outputs to ensure scenarios feature diverse names and backgrounds without defaulting to stereotyped roles for migrant workers.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="tab-lgbtqia" class="tab-content">
+                <h3>LGBTQIA+ Inclusion</h3>
+                <p>Default AI outputs assume heteronormativity. Unless specifically directed, AI-generated workplace scenarios, role-plays, and case studies will overwhelmingly feature heterosexual couples and binary genders.</p>
+                
+                <button class="btn-outline btn-danger" onclick="openModal('modal-lgbtqia')">View Poor AI Example</button>
+
+                <div class="callout-primary">
+                    <h4>Design Action Points:</h4>
+                    <ul class="action-list">
+                        <li><strong>Mandate Inclusive Pronouns:</strong> Instruct the AI to use "they/them" or diverse pronouns when generating character briefs for assessments.</li>
+                        <li><strong>Normalise Diverse Scenarios:</strong> Explicitly prompt for same-sex partners or chosen families in work-life balance or leave-entitlement scenarios.</li>
+                        <li><strong>Avoid the "Token" Trap:</strong> Integrate LGBTQIA+ characters naturally into core competency training (e.g., WHS or Customer Service), rather than isolating them to standalone diversity modules.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="tab-religious" class="tab-content">
+                <h3>Religious Diversity</h3>
+                <p>AI models often default to generic secular or culturally Western norms. When creating learning scenarios, we must ensure all religious backgrounds—whether Christian, Muslim, Jewish, Hindu, Buddhist, or other—are represented equitably and respectfully.</p>
+                
+                <button class="btn-outline btn-success" onclick="openModal('modal-religious')">View Good AI Prompt</button>
+
+                <div class="callout-primary">
+                    <h4>Design Action Points:</h4>
+                    <ul class="action-list">
+                        <li><strong>Inclusive Assessment Scenarios:</strong> If using AI to generate rostering, event planning, or catering scenarios, prompt it to include religious observances, holidays, and dietary requirements (e.g., Halal, Kosher, fasting).</li>
+                        <li><strong>Broaden Perspectives:</strong> Review AI outputs to ensure they don't assume a universal calendar. Include a mix of holidays (Christmas, Eid, Diwali, Hanukkah) in scenarios addressing public holidays or annual leave.</li>
+                        <li><strong>Respectful Representation:</strong> Fact-check AI to ensure mentions of religious practices or clothing are accurate, nuanced, and free from caricature.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="tab-intersectionality" class="tab-content">
+                <h3>Intersectionality</h3>
+                <p>Learners and workers don't fit into single categories. A VET student might be a middle-aged migrant navigating English as an Additional Language (EAL), or a young person from a conservative religious background. AI struggles with intersectionality, often fixing one facet of diversity while relying on stereotypes for another—such as assuming older learners are less technically capable.</p>
+                
+                <div class="callout-primary">
+                    <h4>Design Action Points:</h4>
+                    <ul class="action-list">
+                        <li><strong>Layered Prompts:</strong> Don't just ask AI for a "diverse learner profile." Provide specific, multi-layered demographics to create realistic, intersectional case studies for trainers.</li>
+                        <li><strong>Check for Conflicting Bias:</strong> AI might write a culturally inclusive scenario but simultaneously introduce ageism. Human review must look at the holistic picture.</li>
+                        <li><strong>Focus on Systemic Barriers:</strong> When generating leadership or conflict resolution role-plays, guide the AI to acknowledge how intersectional identities experience workplace power dynamics differently.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Poor Example Modal -->
+<div id="modal-lgbtqia" class="modal-overlay" onclick="if(event.target === this) closeModal('modal-lgbtqia')">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('modal-lgbtqia')">✖</button>
+        <h4 style="margin-top: 0; color: var(--danger-red); font-size: 19px; margin-bottom: 15px;">⚠️ Poor AI-Generated Scenario</h4>
+        <p style="background-color: var(--danger-light); padding: 18px; border-radius: 6px; font-style: italic; color: #333;">
+            "Alex is a non-binary apprentice whose preferred pronouns are they/them. During a site visit, the supervisor pulls Alex aside and tells him that his passion for Pride month is a 'lifestyle focus' that is distracting him from completing his practical training."
+        </p>
+        <p style="margin-bottom: 0; font-size: 15px;"><strong>Why this is poor:</strong> This scenario fails on two fronts. First, despite explicitly stating the apprentice uses they/them pronouns, the AI immediately defaults to binary pronouns ("him/his") when describing the interaction. Second, it uses biased, coded language ("lifestyle focus") to create the conflict, unfairly pitting the apprentice's identity against their professionalism.</p>
+    </div>
+</div>
+
+<!-- Good Prompt Modal -->
+<div id="modal-religious" class="modal-overlay" onclick="if(event.target === this) closeModal('modal-religious')">
+    <div class="modal-content success">
+        <button class="modal-close" onclick="closeModal('modal-religious')">✖</button>
+        <h4 style="margin-top: 0; color: var(--success-green); font-size: 19px; margin-bottom: 15px;">✅ Good AI Prompt Example</h4>
+        <p style="background-color: var(--success-light); padding: 18px; border-radius: 6px; font-style: italic; font-size: 14.5px; color: #333;">
+            "Generate a role-play scenario for a Certificate IV in Leadership and Management regarding the scheduling of a mandatory 3-day practical workshop. The cohort includes:<br><br>
+            • Sarah, who observes Shabbat and must travel home by Friday afternoon.<br>
+            • Ali, who requires prayer breaks and is fasting for Ramadan.<br>
+            • John, who is organising his family's Easter events.<br><br>
+            Show how the assessor proactively designs the workshop agenda, catering, and breaks so all learners can participate without compromising their observances."
+        </p>
+        <p style="margin-bottom: 0; font-size: 15px;"><strong>Why this works:</strong> Instead of asking for a generic "diverse cohort," this prompt provides parameters. It forces the AI to treat various practices equitably and frames them as standard training accommodations rather than "problems."</p>
+    </div>
+</div>
+
+<script>
+    // Tab switching logic
+    function openTab(evt, tabName) {
+        const tabcontent = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+        
+        const tablinks = document.getElementsByClassName("tab-button");
+        for (let i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Modal logic
+    function openModal(id) {
+        document.getElementById(id).classList.add("show");
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove("show");
+    }
+
+    // Translation Data tailored for VET Instructional Design
+    const translations = {
+        'en': `
+            <h4>Design Action Points:</h4>
+            <ul class="action-list">
+                <li><strong>Prompt for Plain English:</strong> Explicitly instruct the AI: "Our learners include EAL students. Use Plain English appropriate for AQF Level 3, and avoid idioms, jargon, and slang."</li>
+                <li><strong>Verify Cultural References:</strong> Remove AI-generated metaphors reliant on specific cultural knowledge (e.g., US sports analogies like "hitting a home run"). Substitute with universal or Australian contexts.</li>
+                <li><strong>Combat Scenario Bias:</strong> Actively review outputs to ensure scenarios feature diverse names and backgrounds without defaulting to stereotyped roles for migrant workers.</li>
+            </ul>
+        `,
+        'zh': `
+            <h4>教学设计行动要点：</h4>
+            <ul class="action-list">
+                <li><strong>提示使用简明英语：</strong> 明确指示 AI：“我们的学员包括英语为附加语言（EAL）的学生。请使用适合 AQF 3 级的简明英语，避免使用习语、行话和俚语。”</li>
+                <li><strong>验证文化背景：</strong> 删除依赖特定文化知识的 AI 生成的隐喻（例如，像“打出本垒打”这样的美国体育类比）。替换为通用或澳大利亚语境。</li>
+                <li><strong>消除场景偏见：</strong> 积极审查输出，确保场景具有多样化的名称和背景，而不落入对移民工人角色的刻板印象。</li>
+            </ul>
+        `,
+        'hi': `
+            <h4>इंस्ट्रक्शनल डिज़ाइन कार्रवाई बिंदु:</h4>
+            <ul class="action-list">
+                <li><strong>सरल अंग्रेजी के लिए निर्देश दें:</strong> AI को स्पष्ट निर्देश दें: "हमारे शिक्षार्थियों में EAL छात्र शामिल हैं। AQF लेवल 3 के लिए उपयुक्त सरल अंग्रेजी का उपयोग करें, और मुहावरों, शब्दजाल और कठबोली से बचें।"</li>
+                <li><strong>सांस्कृतिक संदर्भों की जाँच करें:</strong> विशिष्ट सांस्कृतिक ज्ञान पर निर्भर AI-जनित रूपकों को हटा दें। उन्हें सार्वभौमिक या ऑस्ट्रेलियाई संदर्भों से बदलें।</li>
+                <li><strong>परिदृश्य पूर्वाग्रह से बचें:</strong> यह सुनिश्चित करने के लिए आउटपुट की समीक्षा करें कि परिदृश्यों में विविध नाम और पृष्ठभूमि शामिल हों, और वे प्रवासी श्रमिकों के लिए रूढ़िवादी भूमिकाओं पर निर्भर न हों।</li>
+            </ul>
+        `,
+        'ar': `
+            <div dir="rtl">
+                <h4>نقاط عمل التصميم التعليمي:</h4>
+                <ul class="action-list" style="padding-right: 25px; padding-left: 0;">
+                    <li style="padding-right: 24px; padding-left: 0;"><strong>المطالبة بلغة إنجليزية مبسطة:</strong> وجه الذكاء الاصطناعي بوضوح: "يتضمن متعلمونا طلاباً يدرسون الإنجليزية كلغة إضافية. استخدم لغة إنجليزية مبسطة مناسبة للمستوى الثالث من إطار المؤهلات الأسترالي (AQF)، وتجنب التعابير والمصطلحات المعقدة."</li>
+                    <li style="padding-right: 24px; padding-left: 0;"><strong>التحقق من المراجع الثقافية:</strong> أزل الاستعارات التي يولدها الذكاء الاصطناعي والتي تعتمد على ثقافة محددة واستبدلها بسياقات عالمية أو أسترالية.</li>
+                    <li style="padding-right: 24px; padding-left: 0;"><strong>مكافحة التحيز في السيناريوهات:</strong> راجع المخرجات للتأكد من أن السيناريوهات تتضمن أسماء وخلفيات متنوعة دون اللجوء إلى قوالب نمطية عن العمال المهاجرين.</li>
+                </ul>
+            </div>
+        `
+    };
+
+    function translateBox(lang, btnElement) {
+        document.getElementById('action-box').innerHTML = translations[lang];
+        
+        const buttons = document.getElementsByClassName('translate-btn');
+        for(let i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove('active');
+        }
+        btnElement.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
